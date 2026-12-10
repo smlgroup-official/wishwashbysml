@@ -1,7 +1,6 @@
 # punyalaundry.com
 User-agent: *
 Allow: /
-Disallow: /index.html.html
 
 # Mesin pencari AI dipersilakan membaca dan mengutip konten publik
 User-agent: GPTBot
