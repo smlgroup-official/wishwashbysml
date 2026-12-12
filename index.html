@@ -668,6 +668,8 @@ function sendForm(){
 /* ---------- PROMO (ubah di sini; 'until' = promo otomatis hilang mulai tanggal itu) ---------- */
 const PROMOS=[
   {img:'assets/promo/brosur-1',pages:['assets/promo/brosur-1.webp','assets/promo/brosur-2.webp'],tag:'Paket usaha',title:'Paket 2 Set Mesin + Perlengkapan Usaha',sub:'Mesin, perlengkapan, chemical, meja kasir & rak',was:'Rp42.080.000',price:'Rp36,5 juta',pdf:'assets/promo/brosur-paket-usaha-2-set.pdf'},
+  {img:'assets/promo/samsung-komersil-37jt',title:'Paket Hemat Samsung Komersil',sub:'Mesin komersil premium untuk usaha laundry',was:'Rp39.000.000',price:'Rp37.000.000'},
+  {img:'assets/promo/samsung-komersil-xpro-39jt',title:'Samsung Komersil + XPRO Reader (QRIS)',sub:'Include XPRO Reader untuk pembayaran QRIS',was:'Rp44.000.000',price:'Rp39.000.000'},
   {img:'assets/promo/azalea-diskon-800k',tag:'Now-Vember',title:'Dryer Azalea 10,5 kg (Gas) ADJ9FB',sub:'Diskon hingga Rp800 ribu',was:'Rp6.300.000',price:'Rp5.500.000',until:'2026-12-01T00:00:00+08:00'},
   {img:'assets/promo/azalea-free-chemical',tag:'Now-Vember',title:'Dryer Azalea 10,5 kg + bonus',sub:'Gratis keranjang & 2 chemical 5 liter',was:'Rp7.100.000',price:'Rp6.300.000',until:'2026-12-01T00:00:00+08:00'},
   {img:'assets/promo/samsung-lg',tag:'Now-Vember',title:'Dryer Samsung + Mesin Cuci LG 20 kg',sub:'Termasuk rangka mesin',was:'Rp32.450.000',price:'Rp31.900.000',until:'2026-12-01T00:00:00+08:00'},
@@ -678,7 +680,7 @@ function promoWA(i){const p=ACTIVE[i];openWA('Halo SML Group, saya tertarik deng
 if(!ACTIVE.length){document.getElementById('promo').remove();const n=document.getElementById('navPromo');if(n)n.remove();}
 else document.getElementById('promoTrack').innerHTML=ACTIVE.map((p,i)=>`
   <div class="pcard">
-    <div class="pimg" onclick="openLb(${i})"><img src="${p.img}-thumb.webp" alt="${p.title}" loading="lazy"><span class="ptag">${p.tag}</span></div>
+    <div class="pimg" onclick="openLb(${i})"><img src="${p.img}-thumb.webp" alt="${p.title}" loading="lazy">${p.tag?`<span class="ptag">${p.tag}</span>`:''}</div>
     <div class="pb"><b>${p.title}</b><small>${p.sub}</small><div class="price"><s>${p.was}</s>${p.price}</div>
       <div class="pact"><a class="w" onclick="promoWA(${i})">Tanya promo</a>${p.pdf?`<a class="d" href="${p.pdf}" download>Brosur PDF</a>`:''}</div></div>
   </div>`).join('');
