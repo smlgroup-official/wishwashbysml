@@ -675,7 +675,8 @@ const PROMOS=[
   {img:'assets/promo/samsung-lg',tag:'Now-Vember',title:'Dryer Samsung + Mesin Cuci LG 20 kg',sub:'Termasuk rangka mesin',was:'Rp32.450.000',price:'Rp31.900.000',until:'2026-12-01T00:00:00+08:00'},
   {img:'assets/promo/samsung-dryer',tag:'Now-Vember',title:'Dryer Samsung Commercial',sub:'Harga promo November',was:'Rp16.500.000',price:'Rp16.050.000',until:'2026-12-01T00:00:00+08:00'}
 ];
-const ACTIVE=PROMOS.filter(p=>!p.until||new Date()<new Date(p.until));
+const PROMO_ON=false; /* ubah ke true untuk menampilkan kembali bagian promo */
+const ACTIVE=PROMO_ON?PROMOS.filter(p=>!p.until||new Date()<new Date(p.until)):[];
 function promoWA(i){const p=ACTIVE[i];openWA('Halo SML Group, saya tertarik dengan promo "'+p.title+'" ('+p.price+'). Apakah masih tersedia?');}
 if(!ACTIVE.length){document.getElementById('promo').remove();const n=document.getElementById('navPromo');if(n)n.remove();}
 else document.getElementById('promoTrack').innerHTML=ACTIVE.map((p,i)=>`
